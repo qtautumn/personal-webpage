@@ -135,9 +135,76 @@
         .main-content ul, .main-content ol {
             margin: 0 0 0 20px;
         }
-        .pub-title { font-weight: 600; }
-        .pub-authors { font-style: italic; color: #444; }
-        .pub-venue { color: #2a5d9f; }
+        /* Selected publications */
+        .pub-legend {
+            font-size: 0.9rem;
+            color: #555;
+            margin: 0 0 4px 0;
+        }
+        .main-content .pub-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .pub-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            column-gap: 24px;
+            padding: 20px 0;
+            border-bottom: 1px solid #dde2e6;
+        }
+        .pub-item:last-child {
+            border-bottom: none;
+        }
+        .pub-tag {
+            font-weight: 700;
+            color: #333;
+            line-height: 1.5;
+        }
+        .pub-title {
+            display: block;
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.45;
+            color: #222;
+            margin-bottom: 6px;
+        }
+        .pub-authors {
+            display: block;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .pub-venue {
+            display: block;
+            font-style: italic;
+            color: #777;
+            line-height: 1.5;
+        }
+        .pub-note {
+            font-size: 0.9rem;
+            color: #555;
+            margin-left: 4px;
+        }
+        .pub-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .pub-links a {
+            display: inline-block;
+            padding: 3px 12px;
+            background: #e9ecef;
+            color: #2a7ab0;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .pub-links a:hover {
+            background: #dce3e8;
+        }
         @media (max-width: 900px) {
             .layout { flex-direction: column; }
             .sidebar { width: 100%; max-width: none; min-width: 0; flex-direction: row; justify-content: flex-start; align-items: flex-start; padding: 18px 10px; }
@@ -151,6 +218,7 @@
             .sidebar .profile-pic { width: 100px; height: 100px; }
             .topnav ul { flex-direction: column; align-items: center; }
             .topnav li { margin: 0 0 8px 0; }
+            .pub-item { grid-template-columns: 1fr; row-gap: 6px; }
         }
     </style>
 </head>
@@ -193,7 +261,7 @@
             <section id="about">
                 <h2>About Me</h2>
                 <p>
-                    I am a Research Fellow at the <a href="https://www.ntu.edu.sg/dtc" target="_blank" style="color: #2a5d9f; text-decoration: none;">Digital Trust Centre</a>, Nanyang Technological University, Singapore, hosted by <a href="https://personal.ntu.edu.sg/kwokyan.lam" target="_blank" style="color: #2a5d9f; text-decoration: none;">Prof. Kwok-Yan Lam</a>. I received my PhD in Computer Science from the University of Sydney, advised by <a href="https://alkistang.github.io/" target="_blank" style="color: #2a5d9f; text-decoration: none;">Prof. Qiang Tang</a>. Previously, I was a PhD candidate at the New Jersey Institute of Technology, also under Prof. Qiang Tang, and earned my MSc in Cybersecurity at the Institute of Information Engineering, University of Chinese Academy of Sciences, advised by Prof. Dongdai Lin. I hold a BSc in Statistics from Xidian University. 
+                    I am a Research Fellow at the <a href="https://www.ntu.edu.sg/dtc" target="_blank" style="color: #2a5d9f; text-decoration: none;">Digital Trust Centre</a>, Nanyang Technological University, Singapore, hosted by <a href="https://personal.ntu.edu.sg/kwokyan.lam" target="_blank" style="color: #2a5d9f; text-decoration: none;">Prof. Kwok-Yan Lam</a>. I received my PhD in Computer Science from the University of Sydney, advised by <a href="https://alkistang.github.io/" target="_blank" style="color: #2a5d9f; text-decoration: none;">Prof. Qiang Tang</a>. Previously, I was a PhD candidate at the New Jersey Institute of Technology, also under Prof. Qiang Tang, and earned my MSc in Cybersecurity at the Institute of Information Engineering, University of Chinese Academy of Sciences, advised by Prof. Dongdai Lin. I hold a BSc in Statistics from Xidian University.
                 </p>
             </section>
             <section id="interests">
@@ -204,50 +272,72 @@
             </section>
             <section id="publications">
                 <h2>Selected Publications</h2>
-                <ol>
-                    <li>
-                        <span class="pub-title">Pacamara: Private and Accountable Decentralized Identity System</span><br>
-                        <span class="pub-authors"><b>Tian Qiu</b>, Guofeng Tang, Yujing Sun, Kwok-Yan Lam</span><br>
-                        <span class="pub-venue">NDSS 2027 (CORE rank A*). To appear.</span>
+                <p class="pub-legend"><sup>&dagger;</sup> Co-first Author</p>
+                <ul class="pub-list">
+                    <li class="pub-item">
+                        <div class="pub-tag">NDSS'27</div>
+                        <div class="pub-body">
+                            <span class="pub-title">Pacamara: Private and Accountable Decentralized Identity System</span>
+                            <span class="pub-authors"><b>Tian Qiu</b>, Guofeng Tang, Yujing Sun, Kwok-Yan Lam.</span>
+                            <span class="pub-venue">Network and Distributed System Security Symposium, NDSS 2027 (CORE A*). To appear.</span>
+                        </div>
                     </li>
-                    <li>
-                        <span class="pub-title">Two-Party BBS+ Signature in Two Passes</span><br>
-                        <span class="pub-authors">Xiaofei Wu, <b>Tian Qiu</b>, Guofeng Tang, Yuqing Niu, Bowen Jiang, Jun Zhou, Haiyang Xue, Guomin Yang</span><br>
-                        <span class="pub-venue">ESORICS 2026 (CORE rank A)</span><br>
-                        <a href="https://doi.org/10.1007/978-3-032-38708-0_2" target="_blank">Publisher</a> |
-                        <a href="https://eprint.iacr.org/2026/573.pdf" target="_blank">PDF</a>
+                    <li class="pub-item">
+                        <div class="pub-tag">ESORICS'26</div>
+                        <div class="pub-body">
+                            <span class="pub-title">Two-Party BBS+ Signature in Two Passes</span>
+                            <span class="pub-authors">Xiaofei Wu, <b>Tian Qiu</b>, Guofeng Tang, Yuqing Niu, Bowen Jiang, Jun Zhou, Haiyang Xue, Guomin Yang.</span>
+                            <span class="pub-venue">European Symposium on Research in Computer Security, ESORICS 2026 (CORE A)</span>
+                            <div class="pub-links">
+                                <a href="https://doi.org/10.1007/978-3-032-38708-0_2" target="_blank">Publisher</a>
+                                <a href="https://eprint.iacr.org/2026/573.pdf" target="_blank">PDF</a>
+                            </div>
+                        </div>
                     </li>
-                    <li>
-                        <span class="pub-title">Robot: Robust Threshold BBS+ in Two Rounds</span><br>
-                        <span class="pub-authors">Guofeng Tang, <b>Tian Qiu</b>, Bowen Jiang, Haiyang Xue, Guomin Yang, Man Ho Au, Robert H. Deng, Kwok-Yan Lam</span><br>
-                        <span class="pub-note">(I am a co-first author.)</span><br>
-                        <span class="pub-venue">IEEE S&amp;P 2026 (CORE rank A*)</span><br>
-                        <a href="https://eprint.iacr.org/2026/651.pdf" target="_blank">PDF</a>
+                    <li class="pub-item">
+                        <div class="pub-tag">S&amp;P'26</div>
+                        <div class="pub-body">
+                            <span class="pub-title">Robot: Robust Threshold BBS+ in Two Rounds</span>
+                            <span class="pub-authors">Guofeng Tang<sup>&dagger;</sup>, <b>Tian Qiu</b><sup>&dagger;</sup>, Bowen Jiang, Haiyang Xue, Guomin Yang, Man Ho Au, Robert H. Deng, Kwok-Yan Lam.</span>
+                            <span class="pub-venue">IEEE Symposium on Security and Privacy, S&amp;P 2026 (CORE A*)</span>
+                            <div class="pub-links">
+                                <a href="https://eprint.iacr.org/2026/651.pdf" target="_blank">PDF</a>
+                            </div>
+                        </div>
                     </li>
-                    <li>
-                        <span class="pub-title">Pisces: Private and Compliable Cryptocurrency Exchange</span><br>
-                        <span class="pub-authors">Ya-Nan Li, <b>Tian Qiu</b>, Qiang Tang</span><br>
-                        <span class="pub-note">(Authors are listed in alphabetical order. I am the lead author.)</span><br>
-                        <span class="pub-venue">NDSS 2024 (CORE rank A*)</span><br>
-                        <a href="https://scholar.google.com.au/citations?view_op=view_citation&hl=en&user=gBDIgbsAAAAJ&citation_for_view=gBDIgbsAAAAJ:u-x6o8ySG0sC" target="_blank">Google Scholar</a> |
-                        <a href="https://arxiv.org/pdf/2309.01667.pdf" target="_blank">PDF</a> | 
-                        <a href="https://drive.google.com/file/d/1vecVujKDdaqi8545xnOVE6mS1jU2oxc4/view?usp=drive_link" target="_blank">Watch Video</a>
+                    <li class="pub-item">
+                        <div class="pub-tag">NDSS'24</div>
+                        <div class="pub-body">
+                            <span class="pub-title">Pisces: Private and Compliable Cryptocurrency Exchange</span>
+                            <span class="pub-authors">Ya-Nan Li, <b>Tian Qiu</b>, Qiang Tang. <span class="pub-note">(Authors are listed in alphabetical order. I am the lead author.)</span></span>
+                            <span class="pub-venue">Network and Distributed System Security Symposium, NDSS 2024 (CORE A*)</span>
+                            <div class="pub-links">
+                                <a href="https://scholar.google.com.au/citations?view_op=view_citation&hl=en&user=gBDIgbsAAAAJ&citation_for_view=gBDIgbsAAAAJ:u-x6o8ySG0sC" target="_blank">Google Scholar</a>
+                                <a href="https://arxiv.org/pdf/2309.01667.pdf" target="_blank">PDF</a>
+                                <a href="https://drive.google.com/file/d/1vecVujKDdaqi8545xnOVE6mS1jU2oxc4/view?usp=drive_link" target="_blank">Video</a>
+                            </div>
+                        </div>
                     </li>
-                    <li>
-                        <span class="pub-title">Predicate Aggregate Signatures and Applications</span><br>
-                        <span class="pub-authors"><b>Tian Qiu</b>, Qiang Tang</span><br>
-                        <span class="pub-venue">AsiaCrypt 2023 (CORE rank A)</span><br>
-                        <a href="https://scholar.google.com.au/citations?view_op=view_citation&hl=en&user=gBDIgbsAAAAJ&citation_for_view=gBDIgbsAAAAJ:d1gkVwhDpl0C" target="_blank">Google Scholar</a> |
-                        <a href="https://eprint.iacr.org/2023/1694.pdf" target="_blank">PDF</a>
+                    <li class="pub-item">
+                        <div class="pub-tag">ASIACRYPT'23</div>
+                        <div class="pub-body">
+                            <span class="pub-title">Predicate Aggregate Signatures and Applications</span>
+                            <span class="pub-authors"><b>Tian Qiu</b>, Qiang Tang.</span>
+                            <span class="pub-venue">International Conference on the Theory and Application of Cryptology and Information Security, ASIACRYPT 2023 (CORE A)</span>
+                            <div class="pub-links">
+                                <a href="https://scholar.google.com.au/citations?view_op=view_citation&hl=en&user=gBDIgbsAAAAJ&citation_for_view=gBDIgbsAAAAJ:d1gkVwhDpl0C" target="_blank">Google Scholar</a>
+                                <a href="https://eprint.iacr.org/2023/1694.pdf" target="_blank">PDF</a>
+                            </div>
+                        </div>
                     </li>
-                </ol>
+                </ul>
             </section>
             <div style="margin: 18px 0 36px 0;">
                 <a href="full_publications.html" style="color: #2a5d9f; font-weight: 500; text-decoration: none;">View Full List &rarr;</a>
             </div>
             <section id="activities">
                 <h2>Professional Activities</h2>
-                <ul>               
+                <ul>
                 <li><b>Reviewer for conferences</b><br>
                     2026: AsiaCCS, PKC, NDSS, Usenix Security<br>
                     2025: S&amp;P, FC, NDSS, CCS<br>
@@ -256,11 +346,11 @@
                     2022: Usenix Security, AsiaCrypt, PKC, CCS, ICDCS<br>
                     2021: AsiaCrypt, ICDCS, PKC
                 </li>
-                
+
                 <li><b>Reviewer for journals</b><br>
                     IEEE TDSC, IEEE TIFS
-                </li>    
-                </ul> 
+                </li>
+                </ul>
             </section>
             <section id="teaching">
                 <h2>Teaching Experience</h2>
@@ -290,4 +380,4 @@
         </main>
     </div>
 </body>
-</html> 
+</html>
